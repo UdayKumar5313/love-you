@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Will You Be My Valentine?</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600;700&display=swap');
+
+        :root {
+            --primary-pink: #ff4d6d;
+            --secondary-pink: #ff758f;
+            --bg-pink: #fff0f3;
+            --gold: #ffd700;
+        }
+
+        body {
+            background-color: var(--bg-pink);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            touch-action: manipulation;
+            width: 100vw;
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cursive { font-family: 'Dancing Script', cursive; }
+        
+        .name-font { 
+            font-family: 'Calibri', 'Candara', 'Segoe UI', 'Optima', 'Arial', sans-serif;
+            letter-spacing: -0.02em;
+        }
+
+        .heart-particle {
+            position: absolute;
+            color: var(--primary-pink);
+            pointer-events: none;
+            z-index: 0;
+            filter: drop-shadow(0 0 5px rgba(255, 77, 109, 0.3));
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) translateX(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-20vh) translateX(40px) rotate(360deg); opacity: 0; }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(255, 77, 109, 0.25);
+        }
+
+        #noBtn {
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: absolute;
+            z-index: 40;
+            white-space: nowrap;
+        }
+
+        .name-gradient {
+            background: linear-gradient(90deg, #ff4d6d, #ff758f, #ffb3c1, #ff758f, #ff4d6d);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shine 3s linear infinite;
+        }
+
+        @keyframes shine { to { background-position: 200% center; } }
+
+        .ring-container {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.05); }
+        }
+
+        #envelope {
+            cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #envelope:hover { transform: scale(1.05) rotate(-2deg); }
+        
+        .fade-in { animation: fadeIn 0.8s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="heart-bg" class="fixed inset-0 pointer-events-none"></div>
+
+    <div id="introScreen" class="z-50 flex flex-col items-center">
+        <div id="envelope" class="bg-white p-8 rounded-2xl shadow-2xl border-t-8 border-pink-500 text-center relative max-w-xs mx-4">
+            <div class="text-6xl mb-4">✉️</div>
+            <h2 class="cursive text-2xl text-pink-600 mb-4">A message for Ajita...</h2>
+            <button onclick="openLetter()" class="bg-pink-500 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-pink-600 transition-all">Open Message</button>
+        </div>
+    </div>
+
+    <div id="mainContainer" class="hidden glass-card p-6 rounded-[3rem] text-center max-w-sm w-full z-10 relative mx-4 fade-in">
+        <div id="imageContainer" class="mb-4">
+            <img id="displayImage" src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNzh6YnV2bm96ZzB3bmZ4ZzB4bmZ4ZzB4bmZ4ZzB4bmZ4ZzB4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KztT2c4u8mYYUiMKdJ/giphy.gif" 
+                 alt="Cute Bear" class="w-32 h-32 mx-auto rounded-3xl object-cover shadow-2xl border-4 border-white">
+        </div>
+        
+        <!-- Added Poem Paragraph -->
+        <p class="text-pink-500 text-sm italic font-medium leading-relaxed mb-4 px-2">
+            "The moon is sitting there angry with your light. I have asked for you whenever I have seen a falling star. There is no flower here that smells like you. Believe me, I have seen every garden...... 🤌"
+        </p>
+
+        <h1 class="text-2xl font-bold text-pink-600 mb-1 cursive">Will you be my Valentine?</h1>
+        <div class="mb-6">
+            <span class="name-gradient text-4xl font-bold name-font block mt-2 uppercase">AJITA SALVI</span>
+        </div>
+
+        <div id="gameZone" class="relative h-44 w-full bg-pink-50/50 rounded-3xl flex flex-col items-center justify-center overflow-hidden border-2 border-dashed border-pink-200">
+            <button id="yesBtn" class="bg-pink-500 hover:bg-pink-600 text-white font-bold py-3 px-10 rounded-full shadow-xl transition-all z-20 text-lg transform">
+                Yes! ❤️
+            </button>
+            
+            <button id="noBtn" class="bg-white/80 hover:bg-white text-gray-500 font-medium py-2 px-6 rounded-full shadow-md border border-pink-100">
+                Try to say no
+            </button>
+        </div>
+        
+        <p class="mt-6 text-xs text-pink-400 font-medium italic">With all my love, from Dumbo</p>
+    </div>
+
+    <div id="response" class="hidden fixed inset-0 flex flex-col items-center justify-center bg-pink-50/95 backdrop-blur-xl text-center p-6 z-[60]">
+        <div class="fade-in flex flex-col items-center">
+            <h1 class="text-4xl cursive text-pink-600 mb-2">Thank you Patni Ji! ❤️</h1>
+            <p class="text-xl text-pink-400 mb-8 font-semibold">"I knew you couldn't say no to Dumbo!"</p>
+            
+            <div class="ring-container mb-10 relative">
+                <svg width="200" height="200" viewBox="0 0 100 100" class="filter drop-shadow-2xl">
+                    <circle cx="50" cy="70" r="22" stroke="#FFD700" stroke-width="6" fill="none"/>
+                    <circle cx="50" cy="70" r="22" stroke="#DAA520" stroke-width="1" fill="none" stroke-dasharray="1 2"/>
+                    <path d="M40 45 L60 45 L55 58 L45 58 Z" fill="#F0F9FF" stroke="#B0BEC5" stroke-width="0.5"/>
+                    <path d="M50 25 L65 45 L50 65 L35 45 Z" fill="white">
+                        <animate attributeName="fill" values="white;#E0F7FA;white" dur="2s" repeatCount="indefinite" />
+                    </path>
+                    <path d="M50 25 L58 45 L50 48 L42 45 Z" fill="rgba(0,191,255,0.1)"/>
+                    <circle cx="20" cy="30" r="2" fill="#FFD700">
+                        <animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="80" cy="40" r="3" fill="#FFD700">
+                        <animate attributeName="opacity" values="0;1;0" dur="2s" begin="0.5s" repeatCount="indefinite" />
+                    </circle>
+                    <circle cx="50" cy="15" r="2" fill="#FFD700">
+                        <animate attributeName="opacity" values="0;1;0" dur="1s" begin="0.2s" repeatCount="indefinite" />
+                    </circle>
+                </svg>
+            </div>
+
+            <div class="bg-white/80 p-6 rounded-3xl shadow-xl border border-pink-100 max-w-xs mb-8">
+                <p class="text-pink-600 font-bold text-lg mb-1 italic">Special Delivery:</p>
+                <p class="text-gray-600">A virtual Diamond Ring for my one and only!</p>
+            </div>
+
+            <button onclick="location.reload()" class="text-pink-400 font-bold hover:text-pink-600 transition-colors flex items-center gap-2">
+                <span>Relive the Moment</span> ❤️
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContainer = document.getElementById('mainContainer');
+        const introScreen = document.getElementById('introScreen');
+        const response = document.getElementById('response');
+        const heartBg = document.getElementById('heart-bg');
+        const gameZone = document.getElementById('gameZone');
+        
+        let noCount = 0;
+        const messages = [
+            "Are you sure?", "Think again!", "Try harder! 😉", "Still no?", 
+            "Nice try!", "Too slow!", "AJITA! Please?", "Wait, what?", 
+            "Not happening!", "Almost had it!", "Give up yet?", "Just say YES! ❤️"
+        ];
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            heart.innerHTML = ['❤️', '💖', '💝', '💕', '🌸'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            const duration = (Math.random() * 3 + 5);
+            heart.style.animation = `floatUp ${duration}s linear forwards`;
+            heartBg.appendChild(heart);
+            setTimeout(() => heart.remove(), duration * 1000);
+        }
+        setInterval(createHeart, 300);
+
+        function openLetter() {
+            introScreen.classList.add('hidden');
+            mainContainer.classList.remove('hidden');
+        }
+
+        function moveButton(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            noCount++;
+            noBtn.innerText = messages[Math.min(noCount, messages.length - 1)];
+
+            const zoneRect = gameZone.getBoundingClientRect();
+            const btnWidth = noBtn.offsetWidth;
+            const btnHeight = noBtn.offsetHeight;
+            
+            const padding = 20;
+            const maxX = zoneRect.width - btnWidth - padding;
+            const maxY = zoneRect.height - btnHeight - padding;
+
+            let newX = Math.random() * maxX;
+            let newY = Math.random() * maxY;
+
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+
+            const scale = 1 + (noCount * 0.15);
+            yesBtn.style.transform = `scale(${Math.min(scale, 3)})`;
+            
+            const rot = (Math.random() - 0.5) * 40;
+            noBtn.style.transform = `rotate(${rot}deg)`;
+        }
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('click', moveButton);
+        noBtn.addEventListener('touchstart', (e) => moveButton(e), { passive: false });
+
+        yesBtn.addEventListener('click', () => {
+            mainContainer.classList.add('hidden');
+            response.classList.remove('hidden');
+            createConfetti();
+            setTimeout(createConfetti, 400);
+            setTimeout(createConfetti, 800);
+        });
+
+        function createConfetti() {
+            const colors = ['#ff4d6d', '#ff758f', '#ffd700', '#ffffff', '#ffb3c1'];
+            for (let i = 0; i < 60; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.zIndex = '100';
+                conf.style.width = (Math.random() * 8 + 4) + 'px';
+                conf.style.height = (Math.random() * 10 + 5) + 'px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.borderRadius = '2px';
+                document.body.appendChild(conf);
+
+                const anim = conf.animate([
+                    { top: '-10px', opacity: 1, transform: 'rotate(0deg)' },
+                    { top: '100vh', opacity: 0, transform: `rotate(${Math.random() * 720}deg) translateX(${(Math.random() - 0.5) * 200}px)` }
+                ], {
+                    duration: Math.random() * 2000 + 2000,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                });
+
+                anim.onfinish = () => conf.remove();
+            }
+        }
+    </script>
+</body>
+</html>
